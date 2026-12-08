@@ -194,7 +194,7 @@ A(M.hills).forEach(o=>{const r=o.r||6,h=o.h||2,z=o.z||0,g=new T3.SphereGeometry(
 
 /* ---------- 위치 표시 ---------- */
 const bS=new T3.Box3().setFromObject(G),szS=bS.isEmpty()?10:Math.max(bS.max.x-bS.min.x,bS.max.z-bS.min.z);
-const ms=M.ms||Math.min(4,Math.max(1,szS/22));
+const ms=M.ms||1;/* 실제 크기: 고리 반지름 0.55m(1.5m 칸 하나), 핀 높이 약 1.2m — 큰 적은 r로 */
 const TC={me:0x1FB070,ally:0x3A8DDE,foe:0xE5484D,npc:0xB0ADA4,odd:0x9A70F0,item:0xF0B830};
 const PM=new T3.MeshStandardMaterial({color:CL(0x2a2a2a),roughness:.4,metalness:.6});
 A(M.marks).concat(A(M.tokens)).forEach(o=>{if(Array.isArray(o))o={x:o[0],y:o[1],n:o[2],t:o[3]};const t=TC[o.t]?o.t:"npc",c=TC[t],z=o.z!==undefined?o.z:hAt(o.x,o.y),s=(o.s||1)*ms,rr=o.r||.55*s,g=new T3.Group();
